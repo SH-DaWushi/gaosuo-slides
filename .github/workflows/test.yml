@@ -18,7 +18,9 @@ jobs:
       - name: Test strict HTML and the real file-based editor
         run: npm test
       - name: Reopen an independent handoff in the editor and reader
-        run: node tests/reopen.cjs examples/demo.html
+        run: |
+          node tools/verify-relay.cjs docs/evidence/human-edited.html docs/evidence/ai-edited.html
+          node tests/reopen.cjs docs/evidence/ai-edited.html
       - name: Test, build and verify the offline release package
         run: |
           python3 -B scripts/test_release.py -v
