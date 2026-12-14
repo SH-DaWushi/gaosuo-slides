@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' file:; style-src 'self' file: 'unsafe-inline'; img-src data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>稿梭 · 演示稿编辑器</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="editor.css">
+  <script defer src="core.js"></script>
+  <script defer src="demo.js"></script>
+  <script defer src="editor.js"></script>
+</head>
+<body>
+  <svg class="icon-store" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><defs>
+    <symbol id="i-open" viewBox="0 0 24 24"><path d="M3 8V5a1 1 0 0 1 1-1h5l3 3h8a1 1 0 0 1 1 1v2 M3 10h18l-3 9H5z"/></symbol>
+    <symbol id="i-save" viewBox="0 0 24 24"><path d="M12 3v11m-4-4 4 4 4-4 M4 15v4a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-4"/></symbol>
+    <symbol id="i-undo" viewBox="0 0 24 24"><path d="m8 4-5 5 5 5 M4 9h10a6 6 0 0 1 0 12"/></symbol>
+    <symbol id="i-redo" viewBox="0 0 24 24"><path d="m16 4 5 5-5 5 M20 9H10a6 6 0 0 0 0 12"/></symbol>
+    <symbol id="i-prev" viewBox="0 0 24 24"><path d="m14 6-6 6 6 6"/></symbol>
+    <symbol id="i-next" viewBox="0 0 24 24"><path d="m10 6 6 6-6 6"/></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24"><path d="m8 5 11 7-11 7z"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12 M18 6 6 18"/></symbol>
+    <symbol id="i-title" viewBox="0 0 24 24"><path d="M3 5h18 M12 5v15 M8 20h8"/></symbol>
+    <symbol id="i-text" viewBox="0 0 24 24"><path d="M4 6h16 M4 11h16 M4 16h10"/></symbol>
+    <symbol id="i-image" viewBox="0 0 24 24"><path d="M3 4h18v16H3z M3 17l6-6 4 4 3-3 5 5 M15 8h.01"/></symbol>
+    <symbol id="i-layers" viewBox="0 0 24 24"><path d="m3 8 9-5 9 5-9 5z M3 12l9 5 9-5 M3 16l9 5 9-5"/></symbol>
+    <symbol id="i-up" viewBox="0 0 24 24"><path d="m6 13 6-6 6 6 M12 7v13"/></symbol>
+    <symbol id="i-down" viewBox="0 0 24 24"><path d="m6 11 6 6 6-6 M12 17V4"/></symbol>
+    <symbol id="i-pen" viewBox="0 0 24 24"><path d="m4 16-1 5 5-1L20 8l-4-4z M13 7l4 4"/></symbol>
+    <symbol id="i-panel" viewBox="0 0 24 24"><path d="M3 4h18v16H3z M9 4v16"/></symbol>
+    <symbol id="i-fit" viewBox="0 0 24 24"><path d="M3 9V4h5 M16 4h5v5 M21 15v5h-5 M8 20H3v-5"/></symbol>
+    <symbol id="i-lock" viewBox="0 0 24 24"><path d="M5 10h14v11H5z M8 10V7a4 4 0 0 1 8 0v3"/></symbol>
+    <symbol id="i-focus" viewBox="0 0 24 24"><path d="M3 8V3h5 M16 3h5v5 M21 16v5h-5 M8 21H3v-5 M8 12h8 M12 8v8"/></symbol>
+    <symbol id="i-mouse" viewBox="0 0 24 24"><path d="M6 3v16l4-4 3 6 3-2-3-5h6z"/></symbol>
+  </defs></svg>
+  <header class="app-header">
+    <div class="signature"><svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="9" fill="#504690"/><path d="M8 14 23 6l9 5-16 8zm0 7 8 4 16-9v5l-16 9-8-4zm0 9 8 4 16-9v4l-16 9-8-4z" fill="#fff" transform="translate(1 -1) scale(.96)"/></svg><div><strong>稿梭</strong><span>演示稿编辑器</span></div></div>
+    <div class="doc-identity"><span id="file-name">正在载入稿件</span><span id="dirty-state" class="state">本地文件</span></div>
+    <div class="file-tools"><button type="button" id="open" class="button"><svg><use href="#i-open"/></svg>打开<span class="optional-word">稿件</span></button><button type="button" id="save-as" class="button primary"><svg><use href="#i-save"/></svg>另存为 HTML</button></div>
+    <input hidden type="file" id="open-file" accept=".html,.htm,text/html">
+    <input hidden type="file" id="replace-file" accept="image/png,image/jpeg,image/webp,.png,.jpg,.jpeg,.webp">
+  </header>
+  <main class="workspace" aria-label="稿件编辑台">
+    <nav class="page-rail" aria-label="页面导航"><div class="rail-heading"><h2><svg><use href="#i-panel"/></svg>页面</h2><span class="count" id="page-count">0</span></div><div id="slides"></div></nav>
+    <section class="workbench" aria-label="编辑区">
+      <header class="bench-bar"><div class="bench-heading"><span class="page-index" id="page-index">第 1 页</span><h1 id="page-heading">编辑画布</h1></div><div class="bench-actions"><div class="history-group" aria-label="编辑历史"><button class="icon-button" id="undo" aria-label="撤销" title="撤销 (Ctrl / ⌘ + Z)" disabled><svg><use href="#i-undo"/></svg></button><button class="icon-button" id="redo" aria-label="重做" title="重做 (Ctrl / ⌘ + Shift + Z)" disabled><svg><use href="#i-redo"/></svg></button></div><button type="button" id="show-preview" class="button compact"><svg><use href="#i-play"/></svg>预览</button></div></header>
+      <div class="mat"><div class="sheet-wrap"><div class="sheet-caption"><span>编辑画布</span><span id="zoom">适应窗口</span></div><div id="canvas" data-slide="" aria-label="当前页面画布"></div><div class="sheet-nav"><div class="canvas-tip" id="canvas-tip">点击卡片选择，双击编辑文字</div><div class="pager"><button id="previous" class="icon-button" aria-label="上一页"><svg><use href="#i-prev"/></svg></button><span id="page-position">1 / 1</span><button id="next" class="icon-button" aria-label="下一页"><svg><use href="#i-next"/></svg></button></div></div></div></div>
+      <footer class="bench-foot"><span class="privacy-note"><svg><use href="#i-lock"/></svg>仅在本机编辑</span><span>1280 × 720</span></footer>
+    </section>
+    <aside class="inspector" aria-label="卡片属性"><header class="inspector-heading"><h2>卡片属性</h2><span id="kind-badge">未选择</span></header>
+      <div id="inspector-scroll"><div id="empty-inspector"><svg><use href="#i-mouse"/></svg><p>选择一张卡片</p><span>在画布或下方列表中点选，即可编辑内容和位置。</span></div>
+      <div id="properties" hidden><section class="prop-group" id="text-properties"><div class="group-heading"><h3>文字内容</h3><button class="link-button" id="edit-text" type="button"><svg><use href="#i-pen"/></svg>画布上编辑</button></div><label class="sr" for="field-text">卡片文字</label><textarea id="field-text" maxlength="32768" rows="3"></textarea></section>
+      <section class="prop-group" id="image-properties" hidden><div class="group-heading"><h3>图片内容</h3><button id="replace-image" type="button" class="link-button"><svg><use href="#i-image"/></svg>替换图片</button></div><label for="field-alt" class="field-label">图片说明</label><input id="field-alt" maxlength="2048" type="text"><div class="focus-label"><svg><use href="#i-focus"/></svg>裁切焦点</div><label class="slider-label" for="field-fx">水平 <output id="value-fx" for="field-fx">50%</output></label><input type="range" id="field-fx" min="0" max="100" step="1"><label class="slider-label" for="field-fy">垂直 <output id="value-fy" for="field-fy">50%</output></label><input type="range" id="field-fy" min="0" max="100" step="1"><p class="field-note">铺满图框后，用焦点选择保留的区域。</p></section>
+      <section class="prop-group"><div class="group-heading"><h3>位置与大小</h3><span>像素</span></div><div class="geometry">
+        <label for="field-x"><span>横坐标</span><input type="number" id="field-x" step="1" inputmode="numeric"></label>
+        <label for="field-y"><span>纵坐标</span><input type="number" id="field-y" step="1" inputmode="numeric"></label>
+        <label for="field-w"><span>宽度</span><input type="number" id="field-w" step="1" inputmode="numeric"></label>
+        <label for="field-h"><span>高度</span><input type="number" id="field-h" step="1" inputmode="numeric"></label>
+      </div></section></div>
+      <section class="prop-group layer-group"><div class="group-heading"><h3><svg><use href="#i-layers"/></svg>本页卡片</h3><span>从前到后</span></div><div id="layers" aria-label="选择卡片"></div><div class="order-tools"><button id="layer-up" class="button compact" disabled><svg><use href="#i-up"/></svg>上移一层</button><button id="layer-down" class="button compact" disabled><svg><use href="#i-down"/></svg>下移一层</button></div></section></div>
+    </aside>
+  </main>
+  <div id="message" role="status" aria-live="polite" hidden></div><noscript>此编辑器需要 JavaScript。单独打开导出的 HTML 稿件无需 JavaScript。</noscript>
+  <dialog id="preview" aria-label="稿件预览"><div class="preview-bar"><span>稿件预览</span><button type="button" class="dark-button" id="close-preview" aria-label="退出预览"><svg><use href="#i-close"/></svg>退出预览</button></div><div class="preview-paper"><div id="preview-canvas" data-slide=""></div></div><div class="preview-nav"><button id="preview-prev" class="dark-button" aria-label="预览上一页"><svg><use href="#i-prev"/></svg></button><span id="preview-position"></span><button id="preview-next" class="dark-button" aria-label="预览下一页"><svg><use href="#i-next"/></svg></button></div></dialog>
+</body>
+</html>
