@@ -1,0 +1,15 @@
+{
+  "name": "gaosuo-slides",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Offline HTML presentation editor",
+  "license": "MIT",
+  "engines": {
+    "node": ">=22.4"
+  },
+  "scripts": {
+    "test": "node --test tests/core.test.cjs tests/browser.test.cjs",
+    "test:core": "node --test tests/core.test.cjs",
+    "test:browser": "node --test tests/browser.test.cjs"
+  }
+}
