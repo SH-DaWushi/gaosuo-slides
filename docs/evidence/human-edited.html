@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>社区流动阅读站｜90 天试点提案</title>
+<style>
+:root { color-scheme: light; scroll-snap-type: y proximity; }
+body { margin: 0; background: #deeaec; }
+main[data-gaosuo="1"] { display: grid; grid-template-columns: minmax(0,1fr); grid-auto-rows: 100vh; grid-auto-rows: 100svh; place-items: center; }
+main[data-gaosuo="1"] > [data-slide] { width: min(100%,177.777778vh,1280px); width: min(100%,177.777778svh,1280px); scroll-snap-align: center; }
+[data-slide] { position: relative; box-sizing: border-box; aspect-ratio: 16/9; container-type: inline-size; isolation: isolate; overflow: hidden; background: #fff; }
+[data-slide] [data-card] { position: absolute; box-sizing: border-box; left: calc(var(--x)*100%/1280); top: calc(var(--y)*100%/720); width: calc(var(--w)*100%/1280); height: calc(var(--h)*100%/720); overflow: hidden; }
+[data-slide] h2, [data-slide] p { box-sizing: border-box; margin: 0; padding: 0; font-family: "Segoe UI","PingFang SC","Microsoft YaHei",sans-serif; white-space: pre-wrap; overflow-wrap: anywhere; text-align: start; }
+[data-slide] [data-kind="title"] h2 { color: #152b38; font-size: 4.6875cqw; line-height: 1.16; font-weight: 700; letter-spacing: -.03em; }
+[data-slide] [data-kind="text"] p { color: #355361; font-size: 2.34375cqw; line-height: 1.48; font-weight: 400; letter-spacing: normal; }
+[data-slide] [data-kind="image"] img { display: block; width: 100%; height: 100%; object-fit: cover; }
+@page { size: 320mm 180mm; margin: 0; }
+@media print { :root { scroll-snap-type: none; } body { background: white; } main[data-gaosuo="1"] { display: block; } main[data-gaosuo="1"] > [data-slide] { width: 100%; break-inside: avoid; break-after: page; } main[data-gaosuo="1"] > [data-slide]:last-child { break-after: auto; } }
+</style>
+</head>
+<body>
+<main data-gaosuo="1">
+<section data-slide="s-cover">
+<article data-card="c-cover-title" data-kind="title" style="--x:104;--y:172;--w:590;--h:174"><h2>社区流动阅读站
+试点现场评审</h2></article>
+<article data-card="c-cover-summary" data-kind="text" style="--x:76;--y:371;--w:557;--h:114"><p>让书车在居民下班、买菜、接孩子的
+路上停一停。</p></article>
+<article data-card="c-cover-art" data-kind="image" style="--x:688;--y:68;--w:496;--h:580"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAGAAAAAMCAIAAAASzC9OAAAAOklEQVR4nGMwy6kaVOj1fP9BhRgGPERGA2g0gEYDaDSABhEa8BAZDaDRABoNoNEAGkRoNIBGA4gyBACyMKebP0WcGAAAAABJRU5ErkJggg==" alt="试点标识：左青右橙" style="object-position:81% 28%"></article>
+<article data-card="c-cover-audience" data-kind="text" style="--x:76;--y:569;--w:546;--h:96"><p>供街道与社区图书馆联席会评审
+三处停靠点，一条借还线路</p></article>
+</section>
+<section data-slide="s-route">
+<article data-card="c-route-title" data-kind="title" style="--x:72;--y:65;--w:1140;--h:100"><h2>每周三站，地点和时段固定</h2></article>
+<article data-card="c-route-why" data-kind="text" style="--x:76;--y:180;--w:1128;--h:100"><p>试点要回答：固定停靠点能不能让首次借书的人再次回来？
+优先选在居民原本就会经过的地方，不让借书变成专程出行。</p></article>
+<article data-card="c-route-market" data-kind="text" style="--x:76;--y:317;--w:1140;--h:58"><p>周二　09:00–11:00　　菜场东门　　备大字读物，留出轮椅通道。</p></article>
+<article data-card="c-route-school" data-kind="text" style="--x:76;--y:391;--w:1140;--h:58"><p>周四　15:30–17:30　　社区广场　　备亲子共读书，避开接送路口。</p></article>
+<article data-card="c-route-park" data-kind="text" style="--x:76;--y:465;--w:1140;--h:58"><p>周六　10:00–12:00　　公园南门　　设自由阅览席，现场可办借还。</p></article>
+<article data-card="c-route-rain" data-kind="text" style="--x:76;--y:578;--w:1128;--h:100"><p>点位均为拟选。启动前由居委会核准停车及雨备场地；临时改点，
+提前在原站牌和社区公告栏张贴通知。</p></article>
+</section>
+<section data-slide="s-service">
+<article data-card="c-service-title" data-kind="title" style="--x:72;--y:65;--w:1140;--h:100"><h2>一箱书怎样在三站流动</h2></article>
+<article data-card="c-service-catalog" data-kind="text" style="--x:76;--y:194;--w:1128;--h:108"><p>出车前｜馆员按站点装箱，给每箱贴清单。童书、大字书与生活类读物
+分别标色；上周没借出的书留一半，另一半按现场点单调换。</p></article>
+<article data-card="c-service-borrow" data-kind="text" style="--x:76;--y:340;--w:1128;--h:108"><p>到站后｜馆员扫码登记借还；志愿者引导选书。每人每次最多借 2 册，
+借期 14 天，三站均可还。不办证的居民可以现场翻阅。</p></article>
+<article data-card="c-service-close" data-kind="text" style="--x:76;--y:486;--w:1128;--h:146"><p>收车时｜两人核对在架、借出和待修册数。个人借阅记录留在馆内；
+联席会只看各站汇总数，不收读者姓名或联系方式。</p></article>
+</section>
+<section data-slide="s-calendar">
+<article data-card="c-calendar-title" data-kind="title" style="--x:72;--y:65;--w:1140;--h:100"><h2>90 天怎么排</h2></article>
+<article data-card="c-calendar-dates" data-kind="text" style="--x:76;--y:187;--w:294;--h:420"><p>第 1–14 天
+准备
+
+第 15–70 天
+开放
+
+第 71–84 天
+回收</p></article>
+<article data-card="c-calendar-work" data-kind="text" style="--x:376;--y:187;--w:838;--h:420"><p>街道确认三处用地和雨备点；馆员清点书箱，
+走完一次借还演练后再发班表。
+
+连续 8 周，每周三站各开一场，共 24 场。
+每周收车后汇总借还，次周调整配书。
+
+停止新借，三站公布还书时段；未能到场者
+可转交社区馆。馆员清点缺损并完成对账。</p></article>
+<article data-card="c-calendar-review" data-kind="text" style="--x:76;--y:598;--w:1132;--h:74"><p>第 85–90 天　评议　　项目负责人提交成效与支出表，联席会表决是否续办。</p></article>
+</section>
+<section data-slide="s-budget">
+<article data-card="c-budget-title" data-kind="title" style="--x:72;--y:65;--w:1140;--h:100"><h2>这笔试点经费怎么用</h2></article>
+<article data-card="c-budget-total" data-kind="title" style="--x:76;--y:200;--w:455;--h:96"><h2>30 万元</h2></article>
+<article data-card="c-budget-context" data-kind="text" style="--x:76;--y:318;--w:492;--h:160"><p>90 天经费上限。
+按租车测算，不购置车辆；
+未动用的备用金期末退回。</p></article>
+<article data-card="c-budget-lines" data-kind="text" style="--x:621;--y:196;--w:595;--h:275"><p>驻点车辆、保险及油费　7 万元
+图书、书箱及借还设备　8 万元
+人员排班与物流服务　10 万元
+活动和无障碍物料　　　3 万元
+备用金　　　　　　　　2 万元</p></article>
+<article data-card="c-budget-control" data-kind="text" style="--x:76;--y:537;--w:1128;--h:126"><p>拨付条件：车辆按实际服务日结算，图书与设备验收入账。
+备用金只用于临时换车或补损，须由馆方与街道共同确认。</p></article>
+</section>
+<section data-slide="s-decision">
+<article data-card="c-decision-title" data-kind="title" style="--x:72;--y:65;--w:1140;--h:100"><h2>哪些结果值得续办</h2></article>
+<article data-card="c-decision-gates" data-kind="text" style="--x:76;--y:184;--w:1132;--h:124"><p>三项同时达标才建议续办：实际开站不少于 22 场；去重借阅者不少于
+180 人；首四周首次借书的人中，至少 30% 在随后四周再次借书。</p></article>
+<article data-card="c-decision-proof" data-kind="text" style="--x:76;--y:346;--w:1132;--h:116"><p>馆员用签到表核场次，用借阅证号在馆内去重、算复借率。若未达标，
+逐站核查人流和时段，提出调点或停办建议，不自动延长合同。</p></article>
+<article data-card="c-decision-ask" data-kind="text" style="--x:76;--y:515;--w:1132;--h:124"><p>请联席会本次确认：是否同意按预算上限启动、指定街道联络人与馆方
+负责人，并约定第 90 天共同审议。</p></article>
+</section>
+</main>
+</body>
+</html>
